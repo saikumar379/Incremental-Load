@@ -1,0 +1,17 @@
+services:
+
+  source-postgres:
+    image: postgres:15.3-alpine
+    container_name: ecommerce_source_db
+    environment:
+      POSTGRES_USER: ecommerce_user
+      POSTGRES_PASSWORD: ecommerce
+      POSTGRES_DB: ecommerce_source
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./source-db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - source_data:/var/lib/postgresql/data
+
+volumes:
+  source_data:
